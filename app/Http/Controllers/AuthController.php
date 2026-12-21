@@ -44,11 +44,7 @@ class AuthController extends Controller
 
     public function demoLogin(Request $request, string $role): RedirectResponse
     {
-        $email = match ($role) {
-            'super_admin' => 'superadmin@dbquest.test',
-            'instructor' => 'instructor@dbquest.test',
-            default => 'student@dbquest.test',
-        };
+        $email = $role === 'instructor' ? 'instructor@dbquest.test' : 'student@dbquest.test';
         $user = User::where('email', $email)->firstOrFail();
 
         Auth::login($user, true);
@@ -56,11 +52,7 @@ class AuthController extends Controller
         $user->increment('login_count');
         $user->update(['last_active_at' => now()]);
 
-        return redirect()->route(match ($user->role) {
-            'super_admin' => 'superadmin.index',
-            'instructor' => 'instructor.index',
-            default => 'worlds.index',
-        });
+        return redirect()->route($user->isInstructor() ? 'instructor.index' : 'worlds.index');
     }
 
     public function showRegister(): View

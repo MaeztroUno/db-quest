@@ -51,6 +51,10 @@ class SuperAdminTest extends TestCase
         $this->actingAs($student)->get('/super-admin')->assertForbidden();
         $this->actingAs($instructor)->get('/super-admin')->assertForbidden();
 
+        // /demo-login/super_admin must not sign in as super_admin
+        $this->post('/demo-login/super_admin');
+        $this->assertNotSame('super_admin', auth()->user()?->role);
+
         $this->actingAs($superAdmin)
             ->get('/super-admin')
             ->assertOk()
