@@ -25,8 +25,16 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
+            /** @var User $user */
+            $user = Auth::user();
+            $user->increment('login_count');
+            $user->update(['last_active_at' => now()]);
 
-            return redirect()->intended(route('worlds.index'));
+            return redirect()->intended(match ($user->role) {
+                'super_admin' => route('superadmin.index'),
+                'instructor' => route('instructor.index'),
+                default => route('worlds.index'),
+            });
         }
 
         return back()->withErrors([
@@ -36,13 +44,23 @@ class AuthController extends Controller
 
     public function demoLogin(Request $request, string $role): RedirectResponse
     {
-        $email = $role === 'instructor' ? 'instructor@dbquest.test' : 'student@dbquest.test';
+        $email = match ($role) {
+            'super_admin' => 'superadmin@dbquest.test',
+            'instructor' => 'instructor@dbquest.test',
+            default => 'student@dbquest.test',
+        };
         $user = User::where('email', $email)->firstOrFail();
 
         Auth::login($user, true);
         $request->session()->regenerate();
+        $user->increment('login_count');
+        $user->update(['last_active_at' => now()]);
 
-        return redirect()->route($user->isInstructor() ? 'instructor.index' : 'worlds.index');
+        return redirect()->route(match ($user->role) {
+            'super_admin' => 'superadmin.index',
+            'instructor' => 'instructor.index',
+            default => 'worlds.index',
+        });
     }
 
     public function showRegister(): View
@@ -57,6 +75,7 @@ class AuthController extends Controller
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:6', 'confirmed'],
             'role' => ['required', 'in:student,instructor'],
+            'suc_name' => ['required', 'string', 'max:180'],
         ]);
 
         $user = User::create([
@@ -64,6 +83,9 @@ class AuthController extends Controller
             'email' => $data['email'],
             'password' => Hash::make($data['password']),
             'role' => $data['role'],
+            'suc_name' => trim($data['suc_name']),
+            'login_count' => 1,
+            'last_active_at' => now(),
             'title' => $data['role'] === 'instructor' ? 'Guild Instructor' : 'Apprentice Querier',
         ]);
 

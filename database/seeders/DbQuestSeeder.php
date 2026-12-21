@@ -33,11 +33,27 @@ class DbQuestSeeder extends Seeder
                 'name' => 'Prof. Elena Vance',
                 'password' => Hash::make('password'),
                 'role' => 'instructor',
+                'suc_name' => 'Isabela State University (ISU)',
                 'xp' => 1200,
                 'level' => 5,
                 'streak_days' => 12,
                 'avatar_badge' => 'commander-01',
                 'title' => 'Senior DBA Commander',
+            ]
+        );
+
+        User::updateOrCreate(
+            ['email' => 'superadmin@dbquest.test'],
+            [
+                'name' => 'System Super Admin',
+                'password' => Hash::make('password'),
+                'role' => 'super_admin',
+                'suc_name' => 'DB Quest Central Command',
+                'xp' => 5000,
+                'level' => 20,
+                'streak_days' => 30,
+                'avatar_badge' => 'admin-01',
+                'title' => 'Grand Schema Architect',
             ]
         );
 

@@ -76,6 +76,13 @@
                             <span class="hidden sm:inline">HQ</span>
                         </a>
                     @endif
+                    @if(auth()->user()->isSuperAdmin())
+                        <a href="{{ route('superadmin.index') }}" data-dq-nav title="Super Admin Monitor"
+                           class="flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('superadmin.*') ? 'bg-amber-500/25 text-amber-300 border border-amber-400/40' : 'text-amber-300 hover:bg-amber-500/15' }}">
+                            <span>👑</span>
+                            <span class="hidden sm:inline">Admin</span>
+                        </a>
+                    @endif
 
                     <div class="hidden md:flex items-center gap-2 rounded-full border border-cyan-500/25 bg-slate-950/80 px-3 py-1.5" title="Level &amp; Experience Points">
                         <span class="inline-flex h-2 w-2 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>

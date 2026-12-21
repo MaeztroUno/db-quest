@@ -23,10 +23,13 @@ class User extends Authenticatable
         'email',
         'password',
         'role',
+        'suc_name',
         'xp',
         'level',
         'streak_days',
+        'login_count',
         'last_played_at',
+        'last_active_at',
         'avatar_badge',
         'title',
     ];
@@ -51,16 +54,23 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'last_played_at' => 'datetime',
+            'last_active_at' => 'datetime',
             'password' => 'hashed',
             'xp' => 'integer',
             'level' => 'integer',
             'streak_days' => 'integer',
+            'login_count' => 'integer',
         ];
+    }
+
+    public function isSuperAdmin(): bool
+    {
+        return $this->role === 'super_admin';
     }
 
     public function isInstructor(): bool
     {
-        return $this->role === 'instructor';
+        return $this->role === 'instructor' || $this->role === 'super_admin';
     }
 
     public function attempts()

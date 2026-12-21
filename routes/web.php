@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\GameController;
 use App\Http\Controllers\InstructorController;
 use App\Http\Controllers\SectionPortalController;
+use App\Http\Controllers\SuperAdminController;
 use App\Livewire\MissionTerminal;
 use App\Livewire\ShowdownArena;
 use Illuminate\Support\Facades\Route;
@@ -42,4 +43,6 @@ Route::middleware('auth')->group(function () {
         Route::post('/showdown', [InstructorController::class, 'storeShowdownRoom'])->name('showdown.store');
         Route::post('/showdown/{room}/toggle', [InstructorController::class, 'toggleShowdownRoom'])->name('showdown.toggle');
     });
+
+    Route::get('/super-admin', [SuperAdminController::class, 'index'])->name('superadmin.index');
 });

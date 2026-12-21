@@ -38,17 +38,23 @@
 
         <div class="mt-6 border-t border-slate-800/90 pt-5">
             <p class="mb-3 text-center text-[11px] font-mono font-semibold uppercase tracking-widest text-slate-400">Instant 1-Click Demo Access</p>
-            <div class="grid grid-cols-2 gap-3">
+            <div class="grid grid-cols-3 gap-2">
                 <form method="POST" action="{{ route('demo.login', 'student') }}">
                     @csrf
-                    <button type="submit" class="w-full rounded-xl border border-cyan-400/35 bg-cyan-500/10 px-3 py-2.5 text-xs font-bold text-cyan-200 hover:bg-cyan-500/20 hover:border-cyan-300 transition">
-                        ▶ Demo Student
+                    <button type="submit" class="w-full rounded-xl border border-cyan-400/35 bg-cyan-500/10 px-2 py-2.5 text-[11px] font-bold text-cyan-200 hover:bg-cyan-500/20 hover:border-cyan-300 transition">
+                        ▶ Student
                     </button>
                 </form>
                 <form method="POST" action="{{ route('demo.login', 'instructor') }}">
                     @csrf
-                    <button type="submit" class="w-full rounded-xl border border-indigo-400/35 bg-indigo-500/10 px-3 py-2.5 text-xs font-bold text-indigo-200 hover:bg-indigo-500/20 hover:border-indigo-300 transition">
-                        ★ Demo Instructor
+                    <button type="submit" class="w-full rounded-xl border border-indigo-400/35 bg-indigo-500/10 px-2 py-2.5 text-[11px] font-bold text-indigo-200 hover:bg-indigo-500/20 hover:border-indigo-300 transition">
+                        ★ Faculty
+                    </button>
+                </form>
+                <form method="POST" action="{{ route('demo.login', 'super_admin') }}">
+                    @csrf
+                    <button type="submit" class="w-full rounded-xl border border-amber-400/35 bg-amber-500/10 px-2 py-2.5 text-[11px] font-bold text-amber-200 hover:bg-amber-500/20 hover:border-amber-300 transition">
+                        👑 Admin
                     </button>
                 </form>
             </div>
