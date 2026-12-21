@@ -83,6 +83,11 @@
                             <span class="hidden sm:inline">Admin</span>
                         </a>
                     @endif
+                    <a href="{{ route('developer.index') }}" data-dq-nav title="Developer &amp; Projects Portfolio"
+                       class="flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition {{ request()->routeIs('developer.*') ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-400/40' : 'text-slate-300 hover:text-white hover:bg-slate-800/70' }}">
+                        <span>👨‍💻</span>
+                        <span class="hidden sm:inline">Dev</span>
+                    </a>
 
                     <div class="hidden md:flex items-center gap-2 rounded-full border border-cyan-500/25 bg-slate-950/80 px-3 py-1.5" title="Level &amp; Experience Points">
                         <span class="inline-flex h-2 w-2 animate-pulse rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]"></span>
@@ -101,6 +106,11 @@
                 </nav>
             @else
                 <nav class="flex items-center gap-2 text-sm">
+                    <a href="{{ route('developer.index') }}" data-dq-nav title="Developer &amp; Projects Portfolio"
+                       class="flex items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/70 px-3.5 py-2 text-xs font-bold text-slate-200 hover:border-cyan-400/50 hover:text-white transition">
+                        <span>👨‍💻</span>
+                        <span class="hidden sm:inline">Developer</span>
+                    </a>
                     <a href="{{ route('login') }}" data-dq-nav title="Sign In"
                        class="flex items-center gap-1.5 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3.5 py-2 text-xs font-bold text-cyan-200 hover:bg-cyan-500/20 transition">
                         <span>🔑</span>
@@ -130,7 +140,7 @@
                 const link = e.target.closest('a[href]');
                 if (!link || e.metaKey || e.ctrlKey || e.shiftKey) return;
                 const href = link.getAttribute('href') || '';
-                if (href.startsWith('#') || link.target === '_blank') return;
+                if (href.startsWith('#') || href.includes('/download') || link.target === '_blank') return;
                 if (href.startsWith('/') || href.startsWith(window.location.origin)) {
                     window.dqShowLoader && window.dqShowLoader('Loading Sector...');
                 }

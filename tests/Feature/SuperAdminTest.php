@@ -2,10 +2,13 @@
 
 namespace Tests\Feature;
 
+use App\Models\DeveloperProject;
 use App\Models\User;
 use Database\Seeders\DbQuestSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 class SuperAdminTest extends TestCase
@@ -62,5 +65,34 @@ class SuperAdminTest extends TestCase
             ->assertSee('Isabela State University (ISU)')
             ->assertSee('Prof. Elena Vance')
             ->assertSee('Alex Rivera');
+    }
+
+    public function test_super_admin_can_upload_zip_project_and_visitors_can_view_and_download(): void
+    {
+        Storage::fake('public');
+        $superAdmin = User::where('email', 'superadmin@dbquest.test')->firstOrFail();
+
+        $zip = UploadedFile::fake()->create('db-quest-release.zip', 256, 'application/zip');
+
+        $this->actingAs($superAdmin)->post('/super-admin/projects', [
+            'title' => 'DB Quest Core',
+            'description' => 'Gamified SQL RPG platform.',
+            'tech_stack' => 'Laravel, Livewire, PostgreSQL',
+            'zip_file' => $zip,
+        ])->assertRedirect('/super-admin');
+
+        $project = DeveloperProject::where('title', 'DB Quest Core')->firstOrFail();
+
+        $this->get('/developer')
+            ->assertOk()
+            ->assertSee('Isagani Tabangay')
+            ->assertSee('DB Quest Core')
+            ->assertSee('Gamified SQL RPG platform.');
+
+        $this->get("/developer/projects/{$project->slug}/download")
+            ->assertOk();
+
+        $project->refresh();
+        $this->assertSame(1, $project->download_count);
     }
 }
