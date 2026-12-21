@@ -1,0 +1,17 @@
+{
+  "name": "DB Quest — Database Engineering Adventure",
+  "short_name": "DB Quest",
+  "description": "Learn. Explore. Query. Conquer. Interactive SQL & Database Engineering RPG.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#060b16",
+  "theme_color": "#06b6d4",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
